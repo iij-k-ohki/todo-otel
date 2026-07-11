@@ -3,6 +3,7 @@ package middleware
 import (
 	"log/slog"
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 
@@ -19,8 +20,12 @@ func AuthMiddleware() gin.HandlerFunc {
 			return
 		}
 
-		// Remove "Bearer " prefix
-		tokenString = tokenString[len("Bearer "):]
+		tokenString, ok := strings.CutPrefix(tokenString, "Bearer ")
+		if !ok || tokenString == "" {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid token"})
+			c.Abort()
+			return
+		}
 
 		userID, err := utils.ValidateToken(tokenString)
 		if err != nil {

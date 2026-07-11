@@ -2,7 +2,6 @@ package services
 
 import (
 	"context"
-	"errors"
 
 	"github.com/tamago/todo-with-gemini/backend/internal/app/models"
 	"github.com/tamago/todo-with-gemini/backend/internal/app/repositories"
@@ -56,25 +55,13 @@ func (s *TaskService) UpdateTask(ctx context.Context, task *models.Task, taskID 
 	task.ID = int(taskID)
 	task.UserID = int(userID)
 
-	// You might want to add logic here to check if the user is authorized to update the task
-
-	err := s.repo.UpdateTask(ctx, task)
-	if errors.Is(err, repositories.ErrTaskNotFound) {
-		return err
-	}
-	return nil
+	return s.repo.UpdateTask(ctx, task)
 }
 
 func (s *TaskService) DeleteTask(ctx context.Context, taskID uint, userID uint) error {
 	ctx, span := otel.Tracer(tracerName).Start(ctx, "TaskService.DeleteTask")
 	defer span.End()
 
-	// You might want to add logic here to check if the user is authorized to delete the task
-
 	utils.RandomSleep()
-	err := s.repo.DeleteTask(ctx, taskID, userID)
-	if errors.Is(err, repositories.ErrTaskNotFound) {
-		return err
-	}
-	return nil
+	return s.repo.DeleteTask(ctx, taskID, userID)
 }

@@ -108,6 +108,19 @@ func TestTaskService_UpdateTask_NotFound(t *testing.T) {
 	mockRepo.AssertExpectations(t)
 }
 
+func TestTaskService_UpdateTask_ReturnsRepositoryError(t *testing.T) {
+	mockRepo := new(MockTaskRepository)
+	taskService := NewTaskService(mockRepo)
+	repositoryErr := errors.New("database unavailable")
+
+	mockRepo.On("UpdateTask", mock.Anything, mock.Anything).Return(repositoryErr)
+
+	err := taskService.UpdateTask(context.Background(), &models.Task{Title: "Updated Task"}, 1, 1)
+
+	assert.ErrorIs(t, err, repositoryErr)
+	mockRepo.AssertExpectations(t)
+}
+
 func TestTaskService_DeleteTask(t *testing.T) {
 	mockRepo := new(MockTaskRepository)
 	taskService := NewTaskService(mockRepo)
@@ -138,6 +151,19 @@ func TestTaskService_DeleteTask_NotFound(t *testing.T) {
 
 	assert.Error(t, err)
 	assert.True(t, errors.Is(err, repositories.ErrTaskNotFound))
+	mockRepo.AssertExpectations(t)
+}
+
+func TestTaskService_DeleteTask_ReturnsRepositoryError(t *testing.T) {
+	mockRepo := new(MockTaskRepository)
+	taskService := NewTaskService(mockRepo)
+	repositoryErr := errors.New("database unavailable")
+
+	mockRepo.On("DeleteTask", mock.Anything, uint(1), uint(1)).Return(repositoryErr)
+
+	err := taskService.DeleteTask(context.Background(), 1, 1)
+
+	assert.ErrorIs(t, err, repositoryErr)
 	mockRepo.AssertExpectations(t)
 }
 
