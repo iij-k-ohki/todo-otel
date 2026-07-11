@@ -11,6 +11,9 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
+// tracerName is the instrumentation scope shared by the services package.
+const tracerName = "github.com/tamago/todo-with-gemini/backend/internal/app/services"
+
 type AuthServiceInterface interface {
 	Login(ctx context.Context, username, password string) (string, error)
 	Signup(ctx context.Context, username, password string) error
@@ -25,7 +28,7 @@ func NewAuthService(repo repositories.AuthRepository) AuthServiceInterface {
 }
 
 func (s *AuthService) Login(ctx context.Context, username, password string) (string, error) {
-	_, span := otel.Tracer("").Start(ctx, "AuthService.Login")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "AuthService.Login")
 	defer span.End()
 
 	utils.RandomSleep()
@@ -47,7 +50,7 @@ func (s *AuthService) Login(ctx context.Context, username, password string) (str
 }
 
 func (s *AuthService) Signup(ctx context.Context, username, password string) error {
-	_, span := otel.Tracer("").Start(ctx, "AuthService.Signup")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "AuthService.Signup")
 	defer span.End()
 
 	utils.RandomSleep()

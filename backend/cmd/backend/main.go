@@ -29,10 +29,8 @@ func main() {
 		logging.ContextLogger(context.Background()).Info("No .env file found, using environment variables")
 	}
 
-	// Set SERVICE_NAME for OpenTelemetry
-	os.Setenv("SERVICE_NAME", "todo-app")
-
 	// Initialize OpenTelemetry
+	// SERVICE_NAME is read from the environment (see docker-compose.yml).
 	shutdownTracer := telemetry.InitTracer()
 	defer func() {
 		if err := shutdownTracer(context.Background()); err != nil {

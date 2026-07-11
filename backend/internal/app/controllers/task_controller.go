@@ -23,7 +23,7 @@ func NewTaskController(service services.TaskServiceInterface) *TaskController {
 
 func (tc *TaskController) GetTasks(c *gin.Context) {
 	utils.RandomSleep()
-	_, span := otel.Tracer("TaskController").Start(c.Request.Context(), "TaskController.GetTasks")
+	ctx, span := otel.Tracer(tracerName).Start(c.Request.Context(), "TaskController.GetTasks")
 	defer span.End()
 
 	userID, exists := c.Get("userID")
@@ -32,7 +32,7 @@ func (tc *TaskController) GetTasks(c *gin.Context) {
 		return
 	}
 
-	tasks, err := tc.service.GetTasks(c.Request.Context(), uint(userID.(int)))
+	tasks, err := tc.service.GetTasks(ctx, uint(userID.(int)))
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve tasks"})
 		return
@@ -43,7 +43,7 @@ func (tc *TaskController) GetTasks(c *gin.Context) {
 
 func (tc *TaskController) CreateTask(c *gin.Context) {
 	utils.RandomSleep()
-	_, span := otel.Tracer("").Start(c.Request.Context(), "TaskController.CreateTask")
+	ctx, span := otel.Tracer(tracerName).Start(c.Request.Context(), "TaskController.CreateTask")
 	defer span.End()
 
 	userID, exists := c.Get("userID")
@@ -58,7 +58,7 @@ func (tc *TaskController) CreateTask(c *gin.Context) {
 		return
 	}
 
-	createdTask, err := tc.service.CreateTask(c.Request.Context(), &task, uint(userID.(int)))
+	createdTask, err := tc.service.CreateTask(ctx, &task, uint(userID.(int)))
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create task"})
 		return
@@ -69,7 +69,7 @@ func (tc *TaskController) CreateTask(c *gin.Context) {
 
 func (tc *TaskController) UpdateTask(c *gin.Context) {
 	utils.RandomSleep()
-	_, span := otel.Tracer("").Start(c.Request.Context(), "TaskController.UpdateTask")
+	ctx, span := otel.Tracer(tracerName).Start(c.Request.Context(), "TaskController.UpdateTask")
 	defer span.End()
 
 	userID, exists := c.Get("userID")
@@ -90,7 +90,7 @@ func (tc *TaskController) UpdateTask(c *gin.Context) {
 		return
 	}
 
-	if err := tc.service.UpdateTask(c.Request.Context(), &task, uint(taskID), uint(userID.(int))); err != nil {
+	if err := tc.service.UpdateTask(ctx, &task, uint(taskID), uint(userID.(int))); err != nil {
 		if errors.Is(err, repositories.ErrTaskNotFound) {
 			c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
 			return
@@ -104,7 +104,7 @@ func (tc *TaskController) UpdateTask(c *gin.Context) {
 
 func (tc *TaskController) DeleteTask(c *gin.Context) {
 	utils.RandomSleep()
-	_, span := otel.Tracer("").Start(c.Request.Context(), "TaskController.DeleteTask")
+	ctx, span := otel.Tracer(tracerName).Start(c.Request.Context(), "TaskController.DeleteTask")
 	defer span.End()
 
 	userID, exists := c.Get("userID")
@@ -119,7 +119,7 @@ func (tc *TaskController) DeleteTask(c *gin.Context) {
 		return
 	}
 
-	if err := tc.service.DeleteTask(c.Request.Context(), uint(taskID), uint(userID.(int))); err != nil {
+	if err := tc.service.DeleteTask(ctx, uint(taskID), uint(userID.(int))); err != nil {
 		if errors.Is(err, repositories.ErrTaskNotFound) {
 			c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
 			return

@@ -28,7 +28,7 @@ func NewPostgresTaskRepository(db *sql.DB) *PostgresTaskRepository {
 }
 
 func (r *PostgresTaskRepository) GetTasks(ctx context.Context, userID uint) ([]models.Task, error) {
-	_, span := otel.Tracer("").Start(ctx, "TaskRepository.GetTasks")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "TaskRepository.GetTasks")
 	defer span.End()
 
 	rows, err := r.db.QueryContext(ctx, "SELECT id, user_id, title, completed FROM tasks WHERE user_id = $1", userID)
@@ -50,7 +50,7 @@ func (r *PostgresTaskRepository) GetTasks(ctx context.Context, userID uint) ([]m
 }
 
 func (r *PostgresTaskRepository) CreateTask(ctx context.Context, task *models.Task) error {
-	_, span := otel.Tracer("").Start(ctx, "TaskRepository.CreateTask")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "TaskRepository.CreateTask")
 	defer span.End()
 
 	query := "INSERT INTO tasks (user_id, title, completed) VALUES ($1, $2, $3) RETURNING id"
@@ -65,7 +65,7 @@ func (r *PostgresTaskRepository) CreateTask(ctx context.Context, task *models.Ta
 }
 
 func (r *PostgresTaskRepository) UpdateTask(ctx context.Context, task *models.Task) error {
-	_, span := otel.Tracer("").Start(ctx, "TaskRepository.UpdateTask")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "TaskRepository.UpdateTask")
 	defer span.End()
 
 	query := "UPDATE tasks SET title = $1, completed = $2 WHERE id = $3 AND user_id = $4"
@@ -84,7 +84,7 @@ func (r *PostgresTaskRepository) UpdateTask(ctx context.Context, task *models.Ta
 }
 
 func (r *PostgresTaskRepository) DeleteTask(ctx context.Context, taskID uint, userID uint) error {
-	_, span := otel.Tracer("").Start(ctx, "TaskRepository.DeleteTask")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "TaskRepository.DeleteTask")
 	defer span.End()
 
 	utils.RandomSleep()

@@ -45,7 +45,7 @@ func TestTaskService_GetTasks(t *testing.T) {
 	userID := uint(1)
 
 	tasks := []models.Task{{ID: 1, UserID: int(userID), Title: "Test Task"}}
-	mockRepo.On("GetTasks", ctx, userID).Return(tasks, nil)
+	mockRepo.On("GetTasks", mock.Anything, userID).Return(tasks, nil)
 
 	result, err := taskService.GetTasks(ctx, userID)
 
@@ -62,7 +62,7 @@ func TestTaskService_CreateTask(t *testing.T) {
 	userID := uint(1)
 	task := &models.Task{Title: "New Task"}
 
-	mockRepo.On("CreateTask", ctx, mock.Anything).Return(nil)
+	mockRepo.On("CreateTask", mock.Anything, mock.Anything).Return(nil)
 
 	createdTask, err := taskService.CreateTask(ctx, task, userID)
 
@@ -82,7 +82,7 @@ func TestTaskService_UpdateTask(t *testing.T) {
 	taskID := uint(1)
 	task := &models.Task{Title: "Updated Task"}
 
-	mockRepo.On("UpdateTask", ctx, mock.Anything).Return(nil)
+	mockRepo.On("UpdateTask", mock.Anything, mock.Anything).Return(nil)
 
 	err := taskService.UpdateTask(ctx, task, taskID, userID)
 
@@ -99,7 +99,7 @@ func TestTaskService_UpdateTask_NotFound(t *testing.T) {
 	taskID := uint(1)
 	task := &models.Task{Title: "Updated Task"}
 
-	mockRepo.On("UpdateTask", ctx, mock.Anything).Return(repositories.ErrTaskNotFound)
+	mockRepo.On("UpdateTask", mock.Anything, mock.Anything).Return(repositories.ErrTaskNotFound)
 
 	err := taskService.UpdateTask(ctx, task, taskID, userID)
 
@@ -116,7 +116,7 @@ func TestTaskService_DeleteTask(t *testing.T) {
 	userID := uint(1)
 	taskID := uint(1)
 
-	mockRepo.On("DeleteTask", ctx, taskID, userID).Return(nil)
+	mockRepo.On("DeleteTask", mock.Anything, taskID, userID).Return(nil)
 
 	err := taskService.DeleteTask(ctx, taskID, userID)
 
@@ -132,7 +132,7 @@ func TestTaskService_DeleteTask_NotFound(t *testing.T) {
 	userID := uint(1)
 	taskID := uint(1)
 
-	mockRepo.On("DeleteTask", ctx, taskID, userID).Return(repositories.ErrTaskNotFound)
+	mockRepo.On("DeleteTask", mock.Anything, taskID, userID).Return(repositories.ErrTaskNotFound)
 
 	err := taskService.DeleteTask(ctx, taskID, userID)
 
@@ -148,7 +148,7 @@ func TestTaskService_GetTasks_Error(t *testing.T) {
 	ctx := context.Background()
 	userID := uint(1)
 
-	mockRepo.On("GetTasks", ctx, userID).Return([]models.Task{}, errors.New("some error"))
+	mockRepo.On("GetTasks", mock.Anything, userID).Return([]models.Task{}, errors.New("some error"))
 
 	_, err := taskService.GetTasks(ctx, userID)
 

@@ -5,9 +5,9 @@ import (
 	"time"
 )
 
-// RandomSleep sleeps for a random duration between 1 and 2 seconds.
+// RandomSleep sleeps for a random duration between 100 and 200 milliseconds.
+// It is used to add artificial latency so traces are easier to inspect.
 func RandomSleep() {
-	rand.Seed(time.Now().UnixNano())
-	sleepDuration := time.Duration(100+rand.Intn(100)) * time.Millisecond // 1s to 2s
+	sleepDuration := time.Duration(100+rand.Intn(100)) * time.Millisecond
 	time.Sleep(sleepDuration)
 }

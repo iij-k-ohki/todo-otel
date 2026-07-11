@@ -11,6 +11,9 @@ import (
 	"github.com/tamago/todo-with-gemini/backend/internal/platform/utils"
 )
 
+// tracerName is the instrumentation scope shared by the controllers package.
+const tracerName = "github.com/tamago/todo-with-gemini/backend/internal/app/controllers"
+
 type AuthController struct {
 	service services.AuthServiceInterface
 }
@@ -21,7 +24,7 @@ func NewAuthController(service services.AuthServiceInterface) *AuthController {
 
 // Login handles user login and returns a JWT token.
 func (ac *AuthController) Login(c *gin.Context) {
-	_, span := otel.Tracer("").Start(c.Request.Context(), "AuthController.Login")
+	ctx, span := otel.Tracer(tracerName).Start(c.Request.Context(), "AuthController.Login")
 	defer span.End()
 
 	utils.RandomSleep()
@@ -31,7 +34,7 @@ func (ac *AuthController) Login(c *gin.Context) {
 		return
 	}
 
-	token, err := ac.service.Login(c.Request.Context(), user.Username, user.Password)
+	token, err := ac.service.Login(ctx, user.Username, user.Password)
 	if err != nil {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": err.Error()})
 		return
@@ -42,7 +45,7 @@ func (ac *AuthController) Login(c *gin.Context) {
 
 // Signup handles user registration.
 func (ac *AuthController) Signup(c *gin.Context) {
-	_, span := otel.Tracer("").Start(c.Request.Context(), "AuthController.Signup")
+	ctx, span := otel.Tracer(tracerName).Start(c.Request.Context(), "AuthController.Signup")
 	defer span.End()
 
 	utils.RandomSleep()
@@ -52,7 +55,7 @@ func (ac *AuthController) Signup(c *gin.Context) {
 		return
 	}
 
-	if err := ac.service.Signup(c.Request.Context(), user.Username, user.Password); err != nil {
+	if err := ac.service.Signup(ctx, user.Username, user.Password); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}

@@ -10,8 +10,6 @@ import (
 	"golang.org/x/crypto/bcrypt"
 
 	"github.com/tamago/todo-with-gemini/backend/internal/app/models"
-	
-	
 )
 
 // MockAuthRepository is a mock implementation of the AuthRepository interface
@@ -42,7 +40,7 @@ func TestAuthService_Login(t *testing.T) {
 	hashedPassword, _ := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 
 	user := &models.User{ID: 1, Username: username, Password: string(hashedPassword)}
-	mockRepo.On("GetUserByUsername", ctx, username).Return(user, nil)
+	mockRepo.On("GetUserByUsername", mock.Anything, username).Return(user, nil)
 
 	token, err := authService.Login(ctx, username, password)
 
@@ -61,7 +59,7 @@ func TestAuthService_Login_InvalidCredentials(t *testing.T) {
 	hashedPassword, _ := bcrypt.GenerateFromPassword([]byte("password123"), bcrypt.DefaultCost)
 
 	user := &models.User{ID: 1, Username: username, Password: string(hashedPassword)}
-	mockRepo.On("GetUserByUsername", ctx, username).Return(user, nil)
+	mockRepo.On("GetUserByUsername", mock.Anything, username).Return(user, nil)
 
 	_, err := authService.Login(ctx, username, password)
 
@@ -78,7 +76,7 @@ func TestAuthService_Signup(t *testing.T) {
 	username := "newuser"
 	password := "newpassword123"
 
-	mockRepo.On("CreateUser", ctx, mock.AnythingOfType("*models.User")).Return(nil)
+	mockRepo.On("CreateUser", mock.Anything, mock.AnythingOfType("*models.User")).Return(nil)
 
 	err := authService.Signup(ctx, username, password)
 
@@ -94,7 +92,7 @@ func TestAuthService_Signup_CreateUserError(t *testing.T) {
 	username := "newuser"
 	password := "newpassword123"
 
-	mockRepo.On("CreateUser", ctx, mock.AnythingOfType("*models.User")).Return(errors.New("db error"))
+	mockRepo.On("CreateUser", mock.Anything, mock.AnythingOfType("*models.User")).Return(errors.New("db error"))
 
 	err := authService.Signup(ctx, username, password)
 

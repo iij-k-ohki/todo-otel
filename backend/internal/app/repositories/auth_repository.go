@@ -9,6 +9,9 @@ import (
 	"go.opentelemetry.io/otel"
 )
 
+// tracerName is the instrumentation scope shared by the repositories package.
+const tracerName = "github.com/tamago/todo-with-gemini/backend/internal/app/repositories"
+
 type AuthRepository interface {
 	GetUserByUsername(ctx context.Context, username string) (*models.User, error)
 	CreateUser(ctx context.Context, user *models.User) error
@@ -23,7 +26,7 @@ func NewPostgresAuthRepository(db *sql.DB) *PostgresAuthRepository {
 }
 
 func (r *PostgresAuthRepository) GetUserByUsername(ctx context.Context, username string) (*models.User, error) {
-	_, span := otel.Tracer("").Start(ctx, "AuthRepository.GetUserByUsername")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "AuthRepository.GetUserByUsername")
 	defer span.End()
 
 	utils.RandomSleep()
@@ -40,7 +43,7 @@ func (r *PostgresAuthRepository) GetUserByUsername(ctx context.Context, username
 }
 
 func (r *PostgresAuthRepository) CreateUser(ctx context.Context, user *models.User) error {
-	_, span := otel.Tracer("").Start(ctx, "AuthRepository.CreateUser")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "AuthRepository.CreateUser")
 	defer span.End()
 
 	utils.RandomSleep()

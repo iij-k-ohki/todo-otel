@@ -26,7 +26,7 @@ func NewTaskService(repo repositories.TaskRepository) TaskServiceInterface {
 }
 
 func (s *TaskService) GetTasks(ctx context.Context, userID uint) ([]models.Task, error) {
-	_, span := otel.Tracer("").Start(ctx, "TaskService.GetTasks")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "TaskService.GetTasks")
 	defer span.End()
 
 	utils.RandomSleep()
@@ -34,7 +34,7 @@ func (s *TaskService) GetTasks(ctx context.Context, userID uint) ([]models.Task,
 }
 
 func (s *TaskService) CreateTask(ctx context.Context, task *models.Task, userID uint) (*models.Task, error) {
-	_, span := otel.Tracer("").Start(ctx, "TaskService.CreateTask")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "TaskService.CreateTask")
 	defer span.End()
 
 	utils.RandomSleep()
@@ -49,7 +49,7 @@ func (s *TaskService) CreateTask(ctx context.Context, task *models.Task, userID 
 }
 
 func (s *TaskService) UpdateTask(ctx context.Context, task *models.Task, taskID uint, userID uint) error {
-	_, span := otel.Tracer("").Start(ctx, "TaskService.UpdateTask")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "TaskService.UpdateTask")
 	defer span.End()
 
 	utils.RandomSleep()
@@ -66,7 +66,7 @@ func (s *TaskService) UpdateTask(ctx context.Context, task *models.Task, taskID 
 }
 
 func (s *TaskService) DeleteTask(ctx context.Context, taskID uint, userID uint) error {
-	_, span := otel.Tracer("").Start(ctx, "TaskService.DeleteTask")
+	ctx, span := otel.Tracer(tracerName).Start(ctx, "TaskService.DeleteTask")
 	defer span.End()
 
 	// You might want to add logic here to check if the user is authorized to delete the task
