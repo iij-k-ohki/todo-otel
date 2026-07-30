@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vitest';
 import TodoList from './TodoList';
 
 describe('TodoList', () => {
@@ -23,7 +24,7 @@ describe('TodoList', () => {
   });
 
   test('calls onToggleComplete when checkbox is clicked', () => {
-    const handleToggleComplete = jest.fn();
+    const handleToggleComplete = vi.fn();
     render(
       <TodoList
         tasks={tasks}
@@ -37,7 +38,7 @@ describe('TodoList', () => {
   });
 
   test('calls onDelete when delete button is clicked', () => {
-    const handleDelete = jest.fn();
+    const handleDelete = vi.fn();
     render(
       <TodoList
         tasks={tasks}

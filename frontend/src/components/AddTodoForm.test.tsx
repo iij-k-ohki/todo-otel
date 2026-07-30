@@ -1,9 +1,10 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vitest';
 import AddTodoForm from './AddTodoForm';
 
 describe('AddTodoForm', () => {
   test('calls onAdd with the new todo title when submitted', () => {
-    const handleAdd = jest.fn();
+    const handleAdd = vi.fn();
     render(<AddTodoForm onAdd={handleAdd} />);
 
     fireEvent.change(screen.getByPlaceholderText(/add new todo/i), { target: { value: 'New Test Todo' } });
@@ -14,7 +15,7 @@ describe('AddTodoForm', () => {
   });
 
   test('does not call onAdd if input is empty', () => {
-    const handleAdd = jest.fn();
+    const handleAdd = vi.fn();
     render(<AddTodoForm onAdd={handleAdd} />);
 
     fireEvent.click(screen.getByRole('button', { name: /add todo/i }));

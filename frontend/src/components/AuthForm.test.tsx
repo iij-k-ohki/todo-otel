@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, expect, test, vi } from 'vitest';
 import AuthForm from './AuthForm';
 
 describe('AuthForm', () => {
@@ -17,7 +18,7 @@ describe('AuthForm', () => {
   });
 
   test('calls onSubmit with correct values on signup', () => {
-    const handleSubmit = jest.fn();
+    const handleSubmit = vi.fn();
     render(<AuthForm isSignup={true} onSubmit={handleSubmit} />);
 
     fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'testuser' } });
@@ -28,7 +29,7 @@ describe('AuthForm', () => {
   });
 
   test('calls onSubmit with correct values on login', () => {
-    const handleSubmit = jest.fn();
+    const handleSubmit = vi.fn();
     render(<AuthForm isSignup={false} onSubmit={handleSubmit} />);
 
     fireEvent.change(screen.getByLabelText(/username/i), { target: { value: 'testuser' } });
