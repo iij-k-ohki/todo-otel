@@ -7,6 +7,10 @@ type Task struct {
 	Completed bool   `json:"completed"`
 }
 
+type TaskCreateInput struct {
+	Title string `json:"title" binding:"required"`
+}
+
 type TaskUpdateInput struct {
 	Title     string `json:"title" binding:"required"`
 	Completed *bool  `json:"completed" binding:"required"`

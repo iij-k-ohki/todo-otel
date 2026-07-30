@@ -219,6 +219,8 @@ components:
           readOnly: true
         title:
           type: string
+          description: A non-empty task title after trimming leading and trailing whitespace.
+          minLength: 1
           example: Buy groceries
         completed:
           type: boolean
@@ -230,10 +232,9 @@ components:
       properties:
         title:
           type: string
+          description: A non-empty task title after trimming leading and trailing whitespace.
+          minLength: 1
           example: Buy groceries
-        completed:
-          type: boolean
-          example: false
     TaskUpdateInput:
       type: object
       required:
@@ -242,6 +243,8 @@ components:
       properties:
         title:
           type: string
+          description: A non-empty task title after trimming leading and trailing whitespace.
+          minLength: 1
           example: Buy groceries
         completed:
           type: boolean

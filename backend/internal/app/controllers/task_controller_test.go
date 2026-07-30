@@ -75,18 +75,53 @@ func TestTaskController_CreateTask(t *testing.T) {
 	c, _ := gin.CreateTestContext(w)
 	c.Set("userID", 1)
 
-	task := &models.Task{Title: "New Task"}
-	jsonValue, _ := json.Marshal(task)
-	c.Request, _ = http.NewRequest(http.MethodPost, "/tasks", bytes.NewBuffer(jsonValue))
+	c.Request, _ = http.NewRequest(http.MethodPost, "/tasks", bytes.NewBufferString(`{"title":"  New Task  "}`))
 	c.Request.Header.Set("Content-Type", "application/json")
 
 	createdTask := &models.Task{ID: 1, UserID: 1, Title: "New Task", Completed: false}
-	mockService.On("CreateTask", mock.Anything, mock.AnythingOfType("*models.Task"), uint(1)).Return(createdTask, nil)
+	mockService.On(
+		"CreateTask",
+		mock.Anything,
+		mock.MatchedBy(func(task *models.Task) bool {
+			return task.Title == "New Task" && !task.Completed
+		}),
+		uint(1),
+	).Return(createdTask, nil)
 
 	taskController.CreateTask(c)
 
 	assert.Equal(t, http.StatusCreated, w.Code)
 	mockService.AssertExpectations(t)
+}
+
+func TestTaskController_CreateTask_RejectsInvalidTitle(t *testing.T) {
+	tests := []struct {
+		name string
+		body string
+	}{
+		{name: "missing title", body: `{}`},
+		{name: "empty title", body: `{"title":""}`},
+		{name: "whitespace title", body: `{"title":"   "}`},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			mockService := new(MockTaskService)
+			taskController := NewTaskController(mockService)
+
+			gin.SetMode(gin.TestMode)
+			w := httptest.NewRecorder()
+			c, _ := gin.CreateTestContext(w)
+			c.Set("userID", 1)
+			c.Request, _ = http.NewRequest(http.MethodPost, "/tasks", bytes.NewBufferString(tt.body))
+			c.Request.Header.Set("Content-Type", "application/json")
+
+			taskController.CreateTask(c)
+
+			assert.Equal(t, http.StatusBadRequest, w.Code)
+			mockService.AssertNotCalled(t, "CreateTask")
+		})
+	}
 }
 
 func TestTaskController_UpdateTask(t *testing.T) {
@@ -127,6 +162,7 @@ func TestTaskController_UpdateTask_RequiresFullRepresentation(t *testing.T) {
 	}{
 		{name: "missing title", body: `{"completed":true}`},
 		{name: "empty title", body: `{"title":"","completed":true}`},
+		{name: "whitespace title", body: `{"title":"   ","completed":true}`},
 		{name: "missing completed", body: `{"title":"Updated Task"}`},
 	}
 

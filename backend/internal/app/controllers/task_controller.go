@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/tamago/todo-with-gemini/backend/internal/app/models"
@@ -15,6 +16,11 @@ import (
 
 type TaskController struct {
 	service services.TaskServiceInterface
+}
+
+func normalizeTaskTitle(title string) (string, bool) {
+	normalizedTitle := strings.TrimSpace(title)
+	return normalizedTitle, normalizedTitle != ""
 }
 
 func NewTaskController(service services.TaskServiceInterface) *TaskController {
@@ -52,12 +58,18 @@ func (tc *TaskController) CreateTask(c *gin.Context) {
 		return
 	}
 
-	var task models.Task
-	if err := c.ShouldBindJSON(&task); err != nil {
+	var input models.TaskCreateInput
+	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
+	title, valid := normalizeTaskTitle(input.Title)
+	if !valid {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Title is required"})
+		return
+	}
 
+	task := models.Task{Title: title}
 	createdTask, err := tc.service.CreateTask(ctx, &task, uint(userID.(int)))
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create task"})
@@ -90,8 +102,14 @@ func (tc *TaskController) UpdateTask(c *gin.Context) {
 		return
 	}
 
+	title, valid := normalizeTaskTitle(input.Title)
+	if !valid {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Title is required"})
+		return
+	}
+
 	task := models.Task{
-		Title:     input.Title,
+		Title:     title,
 		Completed: *input.Completed,
 	}
 	if err := tc.service.UpdateTask(ctx, &task, uint(taskID), uint(userID.(int))); err != nil {
