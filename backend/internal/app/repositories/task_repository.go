@@ -31,7 +31,11 @@ func (r *PostgresTaskRepository) GetTasks(ctx context.Context, userID uint) ([]m
 	ctx, span := otel.Tracer(tracerName).Start(ctx, "TaskRepository.GetTasks")
 	defer span.End()
 
-	rows, err := r.db.QueryContext(ctx, "SELECT id, user_id, title, completed FROM tasks WHERE user_id = $1", userID)
+	rows, err := r.db.QueryContext(
+		ctx,
+		"SELECT id, user_id, title, completed FROM tasks WHERE user_id = $1 ORDER BY created_at ASC, id ASC",
+		userID,
+	)
 	if err != nil {
 		return nil, err
 	}
