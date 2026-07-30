@@ -84,12 +84,16 @@ func (tc *TaskController) UpdateTask(c *gin.Context) {
 		return
 	}
 
-	var task models.Task
-	if err := c.ShouldBindJSON(&task); err != nil {
+	var input models.TaskUpdateInput
+	if err := c.ShouldBindJSON(&input); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
 
+	task := models.Task{
+		Title:     input.Title,
+		Completed: *input.Completed,
+	}
 	if err := tc.service.UpdateTask(ctx, &task, uint(taskID), uint(userID.(int))); err != nil {
 		if errors.Is(err, repositories.ErrTaskNotFound) {
 			c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})

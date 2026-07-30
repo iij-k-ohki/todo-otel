@@ -12,8 +12,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
 	"github.com/tamago/todo-with-gemini/backend/internal/app/models"
-	"github.com/tamago/todo-with-gemini/backend/internal/app/services"
 	"github.com/tamago/todo-with-gemini/backend/internal/app/repositories"
+	"github.com/tamago/todo-with-gemini/backend/internal/app/services"
 )
 
 // MockTaskService is a mock that implements the TaskServiceInterface
@@ -104,12 +104,51 @@ func TestTaskController_UpdateTask(t *testing.T) {
 	c.Request, _ = http.NewRequest(http.MethodPut, "/tasks/1", bytes.NewBuffer(jsonValue))
 	c.Request.Header.Set("Content-Type", "application/json")
 
-	mockService.On("UpdateTask", mock.Anything, mock.AnythingOfType("*models.Task"), uint(1), uint(1)).Return(nil)
+	mockService.On(
+		"UpdateTask",
+		mock.Anything,
+		mock.MatchedBy(func(task *models.Task) bool {
+			return task.Title == "Updated Task" && !task.Completed
+		}),
+		uint(1),
+		uint(1),
+	).Return(nil)
 
 	taskController.UpdateTask(c)
 
 	assert.Equal(t, http.StatusOK, w.Code)
 	mockService.AssertExpectations(t)
+}
+
+func TestTaskController_UpdateTask_RequiresFullRepresentation(t *testing.T) {
+	tests := []struct {
+		name string
+		body string
+	}{
+		{name: "missing title", body: `{"completed":true}`},
+		{name: "empty title", body: `{"title":"","completed":true}`},
+		{name: "missing completed", body: `{"title":"Updated Task"}`},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			mockService := new(MockTaskService)
+			taskController := NewTaskController(mockService)
+
+			gin.SetMode(gin.TestMode)
+			w := httptest.NewRecorder()
+			c, _ := gin.CreateTestContext(w)
+			c.Set("userID", 1)
+			c.Params = gin.Params{{Key: "id", Value: "1"}}
+			c.Request, _ = http.NewRequest(http.MethodPut, "/tasks/1", bytes.NewBufferString(tt.body))
+			c.Request.Header.Set("Content-Type", "application/json")
+
+			taskController.UpdateTask(c)
+
+			assert.Equal(t, http.StatusBadRequest, w.Code)
+			mockService.AssertNotCalled(t, "UpdateTask")
+		})
+	}
 }
 
 func TestTaskController_UpdateTask_NotFound(t *testing.T) {
