@@ -72,18 +72,16 @@ describe('api', () => {
   test('sends an authenticated update request for a task', async () => {
     fetchMock.mockResolvedValue(jsonResponse({}));
 
-    await api.updateTask('test-token', 3, true);
+    await api.updateTask('test-token', 3, 'Existing task', true);
 
-    expect(fetchMock).toHaveBeenCalledWith(
-      'http://localhost:8080/api/tasks/3',
-      expect.objectContaining({
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'Bearer test-token',
-        },
-      }),
-    );
+    expect(fetchMock).toHaveBeenCalledWith('http://localhost:8080/api/tasks/3', {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer test-token',
+      },
+      body: JSON.stringify({ title: 'Existing task', completed: true }),
+    });
   });
 
   test('sends an authenticated delete request for a task', async () => {

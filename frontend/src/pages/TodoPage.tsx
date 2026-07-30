@@ -42,9 +42,10 @@ const TodoPage: React.FC = () => {
   };
 
   const handleToggleComplete = async (id: number, completed: boolean) => {
-    if (token) {
+    const taskToUpdate = tasks.find((task) => task.id === id);
+    if (token && taskToUpdate) {
       try {
-        await api.updateTask(token, id, completed);
+        await api.updateTask(token, id, taskToUpdate.title, completed);
         setTasks(tasks.map((task) => (task.id === id ? { ...task, completed } : task)));
       } catch (error: any) {
         alert(`Failed to update task: ${error.message}`);

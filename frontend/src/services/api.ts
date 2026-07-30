@@ -69,14 +69,19 @@ const api = {
     return response.json();
   },
 
-  updateTask: async (token: string, taskId: number, completed: boolean): Promise<void> => {
+  updateTask: async (
+    token: string,
+    taskId: number,
+    title: string,
+    completed: boolean,
+  ): Promise<void> => {
     const response = await fetch(`${API_BASE_URL}/api/tasks/${taskId}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`,
       },
-      body: JSON.stringify({ completed }),
+      body: JSON.stringify({ title, completed }),
     });
     if (!response.ok) {
       const errorData = await response.json();
