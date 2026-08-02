@@ -1,4 +1,4 @@
-module github.com/tamago/todo-with-gemini/backend
+module github.com/tamago0224/todo-otel/backend
 
 go 1.23.5
 

@@ -36,8 +36,8 @@ This is a simple Todo application built with React (TypeScript) for the frontend
 1.  **Clone the repository:**
 
     ```bash
-    git clone https://github.com/your-repo/todo-with-gemini.git
-    cd todo-with-gemini
+    git clone https://github.com/tamago0224/todo-otel.git
+    cd todo-otel
     ```
 
 2.  **Build and run the Docker containers:**

@@ -4,13 +4,13 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/tamago/todo-with-gemini/backend/internal/app/models"
-	"github.com/tamago/todo-with-gemini/backend/internal/platform/utils"
+	"github.com/tamago0224/todo-otel/backend/internal/app/models"
+	"github.com/tamago0224/todo-otel/backend/internal/platform/utils"
 	"go.opentelemetry.io/otel"
 )
 
 // tracerName is the instrumentation scope shared by the repositories package.
-const tracerName = "github.com/tamago/todo-with-gemini/backend/internal/app/repositories"
+const tracerName = "github.com/tamago0224/todo-otel/backend/internal/app/repositories"
 
 type AuthRepository interface {
 	GetUserByUsername(ctx context.Context, username string) (*models.User, error)

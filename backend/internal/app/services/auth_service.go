@@ -4,15 +4,15 @@ import (
 	"context"
 	"errors"
 
-	"github.com/tamago/todo-with-gemini/backend/internal/app/models"
-	"github.com/tamago/todo-with-gemini/backend/internal/app/repositories"
-	"github.com/tamago/todo-with-gemini/backend/internal/platform/utils"
+	"github.com/tamago0224/todo-otel/backend/internal/app/models"
+	"github.com/tamago0224/todo-otel/backend/internal/app/repositories"
+	"github.com/tamago0224/todo-otel/backend/internal/platform/utils"
 	"go.opentelemetry.io/otel"
 	"golang.org/x/crypto/bcrypt"
 )
 
 // tracerName is the instrumentation scope shared by the services package.
-const tracerName = "github.com/tamago/todo-with-gemini/backend/internal/app/services"
+const tracerName = "github.com/tamago0224/todo-otel/backend/internal/app/services"
 
 type AuthServiceInterface interface {
 	Login(ctx context.Context, username, password string) (string, error)

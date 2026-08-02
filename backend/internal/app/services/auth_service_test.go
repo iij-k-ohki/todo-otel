@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/mock"
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/tamago/todo-with-gemini/backend/internal/app/models"
+	"github.com/tamago0224/todo-otel/backend/internal/app/models"
 )
 
 // MockAuthRepository is a mock implementation of the AuthRepository interface
