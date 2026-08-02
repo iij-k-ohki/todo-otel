@@ -62,6 +62,13 @@ This is a simple Todo application built with React (TypeScript) for the frontend
 
     Open your web browser and navigate to `http://localhost:16686`.
 
+5.  **Access OpenTelemetry Collector metrics:**
+
+    Collector operational metrics are available in Prometheus format at
+    `http://localhost:8888/metrics`. These describe the Collector itself;
+    application metrics are currently written only to the Collector's debug
+    exporter.
+
 ## Running Tests
 
 ### Backend Tests
