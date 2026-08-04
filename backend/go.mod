@@ -1,4 +1,4 @@
-module github.com/tamago0224/todo-otel/backend
+module github.com/iij-k-ohki/todo-otel/backend
 
 go 1.23.5
 

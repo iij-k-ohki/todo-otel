@@ -4,13 +4,13 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/tamago0224/todo-otel/backend/internal/app/models"
-	"github.com/tamago0224/todo-otel/backend/internal/platform/utils"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/app/models"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/platform/utils"
 	"go.opentelemetry.io/otel"
 )
 
 // tracerName is the instrumentation scope shared by the repositories package.
-const tracerName = "github.com/tamago0224/todo-otel/backend/internal/app/repositories"
+const tracerName = "github.com/iij-k-ohki/todo-otel/backend/internal/app/repositories"
 
 type AuthRepository interface {
 	GetUserByUsername(ctx context.Context, username string) (*models.User, error)

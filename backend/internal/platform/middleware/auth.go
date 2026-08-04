@@ -7,7 +7,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"github.com/tamago0224/todo-otel/backend/internal/platform/utils"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/platform/utils"
 )
 
 // AuthMiddleware validates the JWT token from the request header.

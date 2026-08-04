@@ -11,13 +11,13 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
 
-	"github.com/tamago0224/todo-otel/backend/internal/app/controllers"
-	"github.com/tamago0224/todo-otel/backend/internal/app/repositories"
-	"github.com/tamago0224/todo-otel/backend/internal/app/services"
-	"github.com/tamago0224/todo-otel/backend/internal/platform/db"
-	"github.com/tamago0224/todo-otel/backend/internal/platform/logging"
-	"github.com/tamago0224/todo-otel/backend/internal/platform/middleware"
-	"github.com/tamago0224/todo-otel/backend/internal/platform/telemetry"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/app/controllers"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/app/repositories"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/app/services"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/platform/db"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/platform/logging"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/platform/middleware"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/platform/telemetry"
 )
 
 func main() {

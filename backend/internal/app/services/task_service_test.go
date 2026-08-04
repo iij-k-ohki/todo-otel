@@ -7,8 +7,8 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"
-	"github.com/tamago0224/todo-otel/backend/internal/app/models"
-	"github.com/tamago0224/todo-otel/backend/internal/app/repositories"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/app/models"
+	"github.com/iij-k-ohki/todo-otel/backend/internal/app/repositories"
 )
 
 // MockTaskRepository is a mock implementation of the TaskRepository interface

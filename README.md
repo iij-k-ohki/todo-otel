@@ -36,7 +36,7 @@ This is a simple Todo application built with React (TypeScript) for the frontend
 1.  **Clone the repository:**
 
     ```bash
-    git clone https://github.com/tamago0224/todo-otel.git
+    git clone https://github.com/iij-k-ohki/todo-otel.git
     cd todo-otel
     ```
 
