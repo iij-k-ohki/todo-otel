@@ -43,6 +43,7 @@ services:
       - DATABASE_URL=postgres://user:password@db:5432/todo_db?sslmode=disable
       - JWT_SECRET=your_jwt_secret_key
       - SERVICE_NAME=todo-backend
+      - NO_PROXY=otel-collector
 
   frontend:
     build:
@@ -67,6 +68,12 @@ services:
       - "4317:4317" # OTLP gRPC receiver
       - "4318:4318" # OTLP HTTP receiver
       - "8888:8888" # Collector internal telemetry metrics (Prometheus format)
+    environment:
+      - NO_PROXY=jaeger
+      - HTTPS_PROXY=
+      - HTTP_PROXY=
+      - http_proxy=
+      - https_proxy=
     depends_on:
       - jaeger
 
